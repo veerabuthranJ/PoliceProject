@@ -1,0 +1,160 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #18a878; /* This is the background for index.html */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+.container {
+    background-color: #ffffff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+h2 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 1.8em;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #34495e;
+}
+
+/* Common input styling for text, tel, file, and textarea */
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="file"],
+.form-group textarea { /* Added textarea here for consistent styling */
+    width: calc(100% - 20px); /* Account for padding */
+    padding: 12px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    box-sizing: border-box; /* Include padding in width */
+}
+
+/* Specific adjustments for file input and textarea if needed */
+.form-group input[type="file"] {
+    padding-top: 10px; /* Adjust padding for file input */
+}
+
+.form-group textarea {
+    min-height: 100px; /* Give it some height */
+    resize: vertical; /* Allow vertical resizing */
+}
+
+
+.form-group small {
+    color: #777;
+    font-size: 0.85em;
+    margin-top: 5px;
+    display: block;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background-color: #28a745; /* Green for submit */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #218838;
+}
+
+/* Logout button specific style */
+.logout-button {
+    background-color: #dc3545; /* Red for logout */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    float: right; /* Position it to the right */
+    margin-top: -45px; /* Adjust vertical position relative to h2 */
+    margin-right: 0px;
+}
+
+.logout-button:hover {
+    background-color: #c82333;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.main-header h2 {
+    margin-bottom: 0; /* Remove default margin to align */
+    flex-grow: 1; /* Allow h2 to take available space */
+    text-align: left; /* Align title to left */
+}
+
+
+/* Message Display Area (copied from auth.css for consistency) */
+.message-area {
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    display: none; /* Hidden by default */
+}
+
+.message-area.success {
+    background-color: #d4edda; /* Light green */
+    color: #155724; /* Dark green text */
+    border: 1px solid #c3e6cb;
+}
+
+.message-area.error {
+    background-color: #f8d7da; /* Light red */
+    color: #721c24; /* Dark red text */
+    border: 1px solid #f5c6cb;
+}
+
+
+/* Basic responsiveness */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 25px;
+        margin: 15px;
+    }
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .main-header h2 {
+        text-align: center;
+        width: 100%;
+    }
+    .logout-button {
+        float: none;
+        margin-top: 10px;
+        width: 100%;
+    }
+}

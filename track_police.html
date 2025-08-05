@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital FIR: Track Police</title>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA6ynu1pytz1C1V3wr3dHf8IS51JuyoiRs&callback=initMap"></script>
+
+    <link rel="stylesheet" href="track_police.css">
+</head>
+<body>
+    <div id="loadingScreen" style="display: flex; justify-content: center; align-items: center; min-height: 100vh; font-size: 1.5em; background-color: #f4f7f6;">
+        Loading map and tracking...
+    </div>
+
+    <div id="appContent" style="display: none;">
+        <div class="header">
+            <h2>Track Your Emergency Response</h2>
+            <button id="logoutBtn" class="logout-button">Logout</button>
+        </div>
+        <div id="map" style="height: 600px; width: 100%;"></div>
+        <div id="statusMessage" class="message-area"></div>
+        <div class="info-panel">
+            <h3>Case Details:</h3>
+            <p><strong>Case ID:</strong> <span id="caseIdDisplay"></span></p>
+            <p><strong>Status:</strong> <span id="caseStatusDisplay"></span></p>
+            <p><strong>Description:</strong> <span id="descriptionDisplay"></span></p>
+            <p><strong>Assigned Officer:</strong> <span id="assignedOfficerDisplay">Pending</span></p>
+            <p><strong>Estimated Arrival:</strong> <span id="etaDisplay">Calculating...</span></p>
+            </div>
+    </div>
+
+    <script src="track_police.js"></script>
+</body>
+</html>

@@ -1,0 +1,609 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* CSS Custom Properties for consistent theming - aligned with auth.css */
+:root {
+  --primary-blue: #1976d2;
+  --secondary-cyan: #00eaff;
+  --accent-yellow: #fff176;
+  --danger-red: #ff5252;
+  --dark-bg: #0a0e1a;
+  --card-bg: rgba(20, 25, 40, 0.95);
+  --text-primary: #ffffff;
+  --text-secondary: #b0c7ff;
+  --text-muted: #64748b;
+  --border-color: rgba(25, 118, 210, 0.3);
+  --shadow-primary: 0 20px 60px rgba(25, 118, 210, 0.15);
+  --shadow-glow: 0 0 40px rgba(0, 234, 255, 0.2);
+  --backdrop-blur: blur(20px);
+}
+
+/* Reset and base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* Dynamic gradient background with animated mesh - matching auth.css */
+body {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0e1a 0%, #1a1f35 25%, #0f1419 50%, #1e2538 75%, #0a0e1a 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Animated background mesh pattern */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(25, 118, 210, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(0, 234, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 241, 118, 0.05) 0%, transparent 50%);
+  background-size: 800px 800px, 600px 600px, 400px 400px;
+  animation: meshMove 30s linear infinite;
+  z-index: 1;
+}
+
+@keyframes meshMove {
+  0% { background-position: 0% 0%, 0% 0%, 0% 0%; }
+  100% { background-position: 100% 100%, -100% 100%, 50% -50%; }
+}
+
+/* Enhanced floating particles system */
+.particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  animation: particleFloat 12s ease-in-out infinite;
+}
+
+.particle-blue {
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, var(--primary-blue) 0%, var(--secondary-cyan) 100%);
+  box-shadow: 0 0 20px var(--primary-blue);
+}
+
+.particle-red {
+  width: 3px;
+  height: 3px;
+  background: radial-gradient(circle, var(--danger-red) 0%, #ff1744 100%);
+  box-shadow: 0 0 15px var(--danger-red);
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateY(-100px) translateX(50px) scale(1.2);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-200px) translateX(-30px) scale(0.8);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translateY(-150px) translateX(80px) scale(1.1);
+    opacity: 0.4;
+  }
+}
+
+/* Advanced light flares with realistic physics */
+.flare {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  filter: blur(60px);
+  animation: flarePhysics 15s ease-in-out infinite;
+  opacity: 0;
+}
+
+.flare1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--primary-blue) 0%, transparent 70%);
+  top: 5%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.flare2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--secondary-cyan) 0%, transparent 70%);
+  top: 60%;
+  left: 70%;
+  animation-delay: 5s;
+}
+
+.flare3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, var(--accent-yellow) 0%, transparent 70%);
+  top: 75%;
+  left: 15%;
+  animation-delay: 10s;
+}
+
+.flare4 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #2979ff 0%, transparent 70%);
+  top: 15%;
+  left: 65%;
+  animation-delay: 3s;
+}
+
+.flare5 {
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, var(--danger-red) 0%, transparent 70%);
+  top: 45%;
+  left: 25%;
+  animation-delay: 8s;
+}
+
+@keyframes flarePhysics {
+  0% {
+    transform: scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 0.25;
+  }
+  85% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: scale(0.8) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Main container structure */
+.page-container {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header section with glassmorphism */
+header {
+  position: relative;
+  padding: 80px 40px 120px;
+  text-align: center;
+  background: var(--card-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    var(--shadow-primary),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: slideInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(-60px);
+}
+
+@keyframes slideInDown {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animated border glow effect for header */
+header::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--primary-blue), var(--secondary-cyan), var(--primary-blue));
+  z-index: -1;
+  opacity: 0;
+  animation: borderGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes borderGlow {
+  0% { opacity: 0; }
+  100% { opacity: 0.3; }
+}
+
+header h1 {
+  background: linear-gradient(135deg, var(--secondary-cyan) 0%, var(--primary-blue) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 24px;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 20px rgba(0, 234, 255, 0.3);
+  animation: textGlow 2s ease-in-out infinite alternate, slideInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+@keyframes textGlow {
+  0% { filter: drop-shadow(0 0 10px rgba(0, 234, 255, 0.3)); }
+  100% { filter: drop-shadow(0 0 20px rgba(0, 234, 255, 0.6)); }
+}
+
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+header p {
+  color: var(--text-secondary);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto;
+  animation: slideInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.4s;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Main content section */
+main {
+  flex: 1;
+  padding: 80px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+main p {
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.7;
+  text-align: center;
+  max-width: 700px;
+  margin-bottom: 60px;
+  animation: slideInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.6s;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* Navigation links container */
+main ul {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+main li {
+  animation: slideInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+main li:first-child {
+  animation-delay: 0.8s;
+}
+
+main li:last-child {
+  animation-delay: 1s;
+}
+
+/* Premium button styling - matching auth.css */
+main a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 36px;
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-cyan) 100%);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 22px;
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 
+    0 12px 40px rgba(25, 118, 210, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  min-width: 200px;
+}
+
+main a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s;
+}
+
+main a:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 16px 48px rgba(25, 118, 210, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: linear-gradient(135deg, var(--secondary-cyan) 0%, var(--primary-blue) 100%);
+}
+
+main a:hover::before {
+  left: 100%;
+}
+
+main a:active {
+  transform: translateY(-1px);
+  transition: transform 0.1s;
+}
+
+/* Secondary button variant */
+main a[href="index.html"] {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid var(--border-color);
+  color: var(--secondary-cyan);
+  box-shadow: 
+    0 12px 40px rgba(0, 234, 255, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+main a[href="index.html"]:hover {
+  background: rgba(0, 234, 255, 0.1);
+  border-color: var(--secondary-cyan);
+  color: var(--text-primary);
+  box-shadow: 
+    0 16px 48px rgba(0, 234, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Footer section */
+footer {
+  background: var(--card-bg);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  text-align: center;
+  position: relative;
+  box-shadow: 
+    0 -20px 60px rgba(25, 118, 210, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--secondary-cyan), transparent);
+  opacity: 0.5;
+}
+
+footer p {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+footer p:last-child {
+  margin-bottom: 0;
+}
+
+footer a {
+  color: var(--secondary-cyan);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+footer a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--secondary-cyan);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+footer a:hover {
+  color: var(--accent-yellow);
+  text-shadow: 0 0 10px rgba(255, 241, 118, 0.5);
+}
+
+footer a:hover::after {
+  width: 100%;
+  background: var(--accent-yellow);
+}
+
+/* Add particles to DOM automatically */
+body::after {
+  content: '';
+  position: fixed;
+  top: 10%;
+  left: 20%;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, var(--primary-blue) 0%, var(--secondary-cyan) 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--primary-blue);
+  animation: particleFloat 12s ease-in-out infinite;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Additional particle elements through pseudo-elements */
+header::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: 15%;
+  width: 3px;
+  height: 3px;
+  background: radial-gradient(circle, var(--danger-red) 0%, #ff1744 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--danger-red);
+  animation: particleFloat 12s ease-in-out infinite 6s;
+  z-index: 2;
+  pointer-events: none;
+}
+
+main::before {
+  content: '';
+  position: absolute;
+  top: 30%;
+  left: 10%;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, var(--accent-yellow) 0%, var(--secondary-cyan) 100%);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--accent-yellow);
+  animation: particleFloat 12s ease-in-out infinite 3s;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Advanced responsive design */
+@media (max-width: 768px) {
+  header {
+    padding: 60px 24px 80px;
+  }
+  
+  main {
+    padding: 60px 24px;
+  }
+  
+  main ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  main a {
+    width: 100%;
+    max-width: 300px;
+    padding: 18px 28px;
+    font-size: 1.1rem;
+  }
+  
+  footer {
+    padding: 32px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 40px 20px 60px;
+  }
+  
+  main {
+    padding: 40px 20px;
+  }
+  
+  main p {
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+  }
+  
+  main a {
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+  
+  footer {
+    padding: 24px 20px;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border-color: #ffffff;
+    --text-secondary: #ffffff;
+  }
+  
+  main a {
+    border: 3px solid var(--secondary-cyan);
+  }
+}
+
+/* Loading states */
+.loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    left: 100%;
+  }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital FIR: Police Dashboard</title>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA6ynu1pytz1C1V3wr3dHf8IS51JuyoiRs&callback=initPoliceMap"></script>
+
+    <link rel="stylesheet" href="police_dashboard.css">
+</head>
+<body>
+    <div id="loadingScreen" style="display: flex; justify-content: center; align-items: center; min-height: 100vh; font-size: 1.5em; background-color: #f4f7f6;">
+        Loading Police Dashboard...
+    </div>
+
+    <div id="authSection" class="auth-container" style="display: none;">
+        <h2>Police Login</h2>
+        <div id="authMessage" class="message-area"></div>
+        <form id="policeLoginForm">
+            <div class="form-group">
+                <label for="policeEmail">Email:</label>
+                <input type="email" id="policeEmail" placeholder="officer@police.com" required>
+            </div>
+            <div class="form-group">
+                <label for="policePassword">Password:</label>
+                <input type="password" id="policePassword" placeholder="********" required>
+            </div>
+            <button type="submit" id="loginBtn">Login</button>
+        </form>
+    </div>
+
+    <div id="dashboardContent" class="dashboard-container" style="display: none;">
+        <div class="header">
+            <h2>Police Dashboard</h2>
+            <div class="user-info">
+                Logged in as: <span id="loggedInEmail"></span>
+                <button id="logoutBtn" class="logout-button">Logout</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="cases-panel">
+                <h3>Urgent Cases (New)</h3>
+                <div id="urgentCasesList" class="cases-list">
+                    <p class="no-cases">No new urgent cases currently.</p>
+                </div>
+            </div>
+
+            <div class="tracking-panel">
+                <h3>My Assignment: <span id="currentAssignmentCaseId">None</span></h3>
+                <div id="locationTrackingControl" class="location-control">
+                    <p><strong>Tracking Status:</strong> <span id="trackingStatus">Not active</span></p>
+                    <button id="startTrackingBtn" style="display: none;">Start Tracking</button>
+                    <button id="stopTrackingBtn" style="display: none;" class="red-button">Stop Tracking</button>
+                    <div id="policeMap" style="height: 300px; width: 100%; margin-top: 15px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="police_dashboard.js"></script>
+</body>
+</html>

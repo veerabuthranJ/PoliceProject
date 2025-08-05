@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital FIR: Login</title>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script>
+
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="flare flare1"></div>
+    <div class="flare flare2"></div>
+    <div class="flare flare3"></div>
+    <div class="flare flare4"></div>
+    <div class="flare flare5"></div>
+    <!-- Police-themed glowing particles -->
+    <div class="particle particle-blue" style="top:12%;left:22%;animation-delay:0s;"></div>
+    <div class="particle particle-blue" style="top:80%;left:60%;animation-delay:2.5s;"></div>
+    <div class="particle particle-blue" style="top:40%;left:80%;animation-delay:4.2s;"></div>
+    <div class="particle particle-red" style="top:30%;left:30%;animation-delay:1.2s;"></div>
+    <div class="particle particle-red" style="top:70%;left:50%;animation-delay:3.7s;"></div>
+    <div class="particle particle-red" style="top:60%;left:15%;animation-delay:5.1s;"></div>
+    <div class="center-container">
+        <div id="auth-section">
+            <h2>Welcome to Digital FIR</h2>
+            <div class="logo-container">
+                <img src="141-1419051_tamilnadu-state-logo-tamil-nadu.png" alt="Tamil Nadu Logo" class="logo-img">
+            </div>
+            <p><span class="login-highlight">Please log in with your mobile number to proceed.</span></p>
+
+            <div id="authMessage" class="message-area"></div>
+
+            <form id="phoneAuthForm">
+                <div class="form-group">
+                    <label for="phoneNumberInput">Mobile Number:</label>
+                    <input type="tel" id="phoneNumberInput" placeholder="+91 XXXXXXXXXX" required>
+                    <small>Include country code (e.g., +91).</small>
+                </div>
+
+                <button type="submit" id="sendOtpBtn">Send OTP</button>
+
+                <div id="recaptcha-container" style="margin-top: 20px;"></div>
+
+                <div id="otpSection" style="display: none;">
+                    <div class="form-group">
+                        <label for="otpInput">Enter OTP:</label>
+                        <input type="text" id="otpInput" placeholder="XXXXXX" pattern="[0-9]{6}" title="OTP must be 6 digits" required>
+                    </div>
+                    <button type="submit" id="verifyOtpBtn">Verify OTP</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>
